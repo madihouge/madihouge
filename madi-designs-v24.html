@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Madi Designs — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&amp;family=Cormorant+Garamond:ital,wght@1,400;1,600&amp;family=Inter:wght@300;400;500;600;700&amp;family=Pacifico&amp;family=Caveat:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:#fff;overflow-x:hidden}
+.page{display:none}
+.page.active{display:block}
+nav{background:#fff;padding:12px 28px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 1px 8px rgba(91,184,245,.1)}
+.nav-logo{font-family:'Righteous',sans-serif;font-size:1.2rem;color:#1a1a2e;cursor:pointer}
+.nav-links{display:flex;gap:6px}
+.nav-links a{font-size:.8rem;font-weight:600;text-decoration:none;color:#333;padding:7px 16px;border-radius:20px;transition:all .2s;letter-spacing:.5px}
+.nav-links a:hover,.nav-links a.active{background:#e8407a;color:#fff}
+.folder-outer{padding:24px 44px 0;background:#fff}
+.folder-tabs-row{display:flex;justify-content:flex-end;align-items:flex-end}
+.folder-tabs{display:flex;gap:0;z-index:2}
+.ftab{padding:10px 24px;font-weight:700;font-size:.82rem;letter-spacing:.5px;cursor:pointer;border-radius:10px 10px 0 0;background:#e8407a;color:#fff;border:none;transition:all .2s;font-family:'Inter',sans-serif}
+.ftab:hover{background:#c9315e}
+.ftab.active{background:#ffd6e7;color:#c9315e}
+.tab-bridge{height:6px;background:#ffd6e7;margin-left:auto}
+.folder-body{background:#ffd6e7;border-radius:14px 0 14px 14px;min-height:640px;position:relative;overflow:hidden;padding:24px}
+.fc-photo{width:190px;height:140px;object-fit:cover;border-radius:8px 8px 0 0;border:3px solid #fff;border-bottom:none;display:block;box-shadow:0 4px 16px rgba(0,0,0,.18)}
+.fc-label{background:rgba(0,0,0,.55);color:#fff;font-size:.62rem;font-weight:700;text-align:center;padding:3px 0;letter-spacing:.5px;border-radius:0 0 5px 5px;width:190px}
+.folder-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none;z-index:3}
+.folder-title{font-family:'Abril Fatface',serif;font-size:clamp(5rem,12vw,9rem);color:#c9315e;line-height:.9;letter-spacing:-2px}
+.folder-sub{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.5rem;color:#5a1a30;margin-top:8px;letter-spacing:1px}
+.folder-note{position:absolute;top:32%;left:50%;transform:translateX(-50%) rotate(-1.5deg);background:#fff9c4;border-radius:4px;padding:10px 18px;box-shadow:2px 4px 14px rgba(0,0,0,.2);z-index:10;pointer-events:none;text-align:center;min-width:220px}
+.folder-note p{font-family:'Caveat',cursive;font-size:1.15rem;color:#444;line-height:1.3}
+.folder-note::before{content:'';width:14px;height:14px;background:#e74c3c;border-radius:50%;position:absolute;top:-7px;left:50%;transform:translateX(-50%);box-shadow:0 2px 6px rgba(231,76,60,.5)}
+.stickies-row{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);display:flex;gap:20px;align-items:flex-start;z-index:5;width:320px}
+.sticky-yellow{background:#ffe57a;border-radius:4px;padding:12px 14px;box-shadow:3px 3px 12px rgba(0,0,0,.15);font-family:'Caveat',cursive;font-size:.88rem;color:#444;line-height:1.5;min-width:130px}
+.sticky-yellow h4{font-size:.78rem;font-weight:700;margin-bottom:6px;color:#333;font-family:'Inter',sans-serif;letter-spacing:.5px}
+.sticky-yellow ul{list-style:none;padding:0}
+.sticky-yellow ul li::before{content:'• ';color:#c9315e}
+.sticky-green{background:#c8f5e8;border-radius:4px;padding:12px 14px;box-shadow:3px 3px 12px rgba(0,0,0,.15);font-family:'Caveat',cursive;font-size:.88rem;color:#444;line-height:1.5;min-width:130px;transform:rotate(1.5deg)}
+.sticky-green h4{font-size:.78rem;font-weight:700;margin-bottom:6px;color:#1a7a4e;font-family:'Inter',sans-serif;letter-spacing:.5px}
+.avail-badge{position:absolute;bottom:30px;right:24px;background:#fff;border-radius:12px;padding:10px 16px;box-shadow:0 4px 16px rgba(0,0,0,.12);z-index:5}
+.avail-badge .badge-label{font-size:.7rem;font-weight:700;color:#1a1a2e;letter-spacing:.5px}
+.avail-badge .badge-status{font-size:.65rem;color:#22c55e;font-weight:600}
+.ticker-wrap{background:#5bb8f5;padding:10px 0;overflow:hidden;white-space:nowrap}
+.ticker-inner{display:inline-flex;animation:tickerMove 22s linear infinite}
+.ticker-inner span{font-weight:700;font-size:.8rem;color:#fff;letter-spacing:.8px;padding:0 28px;text-transform:uppercase}
+@keyframes tickerMove{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.services-section{background:#e8f4fd;padding:60px 48px}
+.section-label{font-size:.7rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#5bb8f5;margin-bottom:10px}
+.section-title{font-family:'Abril Fatface',serif;font-size:2.2rem;color:#1a1a2e;margin-bottom:8px}
+.section-sub{color:#555;font-size:.95rem;max-width:500px;margin-bottom:36px}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px}
+.service-card{background:#fff;border-radius:14px;padding:22px;text-align:center;box-shadow:0 2px 12px rgba(91,184,245,.15);border-top:4px solid #5bb8f5;transition:transform .2s}
+.service-card:hover{transform:translateY(-4px)}
+.service-icon{font-size:1.8rem;margin-bottom:10px}
+.service-card h3{font-size:.92rem;font-weight:700;color:#1a1a2e;margin-bottom:6px}
+.service-card p{font-size:.78rem;color:#777;line-height:1.5}
+.featured-section{background:#ffd6e7;padding:60px 48px}
+.featured-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:30px}
+.feat-card{background:#fff;border-radius:14px;overflow:hidden;cursor:pointer;box-shadow:0 4px 16px rgba(232,64,122,.12);transition:transform .2s,box-shadow .2s}
+.feat-card:hover{transform:translateY(-5px);box-shadow:0 8px 28px rgba(232,64,122,.22)}
+.feat-card img{width:100%;height:180px;object-fit:cover}
+.feat-card-info{padding:16px}
+.feat-card-info h3{font-weight:700;font-size:.95rem;color:#1a1a2e;margin-bottom:4px}
+.feat-card-info span{font-size:.75rem;color:#e8407a;font-weight:600}
+.quote-band{background:#e8407a;padding:42px 48px;text-align:center}
+.quote-band blockquote{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:2rem;color:#fff;max-width:700px;margin:0 auto;line-height:1.4}
+.quote-band cite{font-size:.8rem;color:rgba(255,255,255,.8);margin-top:12px;display:block;font-style:normal;font-family:'Inter',sans-serif;font-weight:600}
+footer{background:#1a1a2e;color:#fff;padding:48px}
+.footer-inner{display:grid;grid-template-columns:1fr 1fr 1fr;gap:40px;max-width:900px;margin:0 auto}
+.footer-col h4{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:#5bb8f5;margin-bottom:14px}
+.footer-col p,.footer-col a{font-size:.82rem;color:rgba(255,255,255,.7);line-height:1.9;text-decoration:none;display:block}
+.footer-col a:hover{color:#ffd6e7}
+.footer-logo{font-family:'Righteous',sans-serif;font-size:1.4rem;color:#fff;margin-bottom:8px}
+.footer-tagline{font-size:.8rem;color:rgba(255,255,255,.55);line-height:1.6}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:32px;padding-top:20px;text-align:center;font-size:.75rem;color:rgba(255,255,255,.4);max-width:900px;margin-left:auto;margin-right:auto}
+.work-hero{background:linear-gradient(135deg,#5bb8f5,#3a9fd4);padding:60px 48px 50px;position:relative;overflow:hidden}
+.work-hero::after{content:'✦  BRAND IDENTITY  ✦  PACKAGING  ✦  ILLUSTRATION  ✦  PRINT';position:absolute;bottom:10px;left:0;right:0;font-size:.65rem;font-weight:700;letter-spacing:3px;color:rgba(255,255,255,.3);text-align:center;text-transform:uppercase}
+.work-hero h1{font-family:'Abril Fatface',serif;font-size:3.5rem;color:#fff;margin-bottom:8px;line-height:1}
+.work-hero-label{font-size:.7rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.7);margin-bottom:12px}
+.work-hero p{color:rgba(255,255,255,.85);font-size:1rem;max-width:500px}
+.work-main{padding:50px 48px;background:#f0f8ff;min-height:60vh}
+.work-main-label{font-size:.7rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#5bb8f5;margin-bottom:8px}
+.work-main-h2{font-family:'Abril Fatface',serif;font-size:2rem;color:#1a1a2e;margin-bottom:32px}
+.work-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px}
+.wcard{background:#fff;border-radius:16px;overflow:hidden;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.08);transition:all .25s;border-bottom:4px solid transparent}
+.wcard:hover{transform:translateY(-6px);box-shadow:0 10px 32px rgba(0,0,0,.14)}
+.wcard-img{height:200px;overflow:hidden;position:relative}
+.wcard-img img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.wcard:hover .wcard-img img{transform:scale(1.05)}
+.wcard-badge{position:absolute;top:12px;left:12px;padding:4px 10px;border-radius:20px;font-size:.68rem;font-weight:700;color:#fff;letter-spacing:.5px}
+.wcard-info{padding:16px 18px}
+.wcard-info h3{font-weight:700;font-size:1rem;color:#1a1a2e;margin-bottom:4px}
+.wcard-sub{font-size:.75rem;color:#888;font-weight:500}
+.wcard-arrow{font-size:.8rem;color:#5bb8f5;font-weight:700;margin-top:10px;display:inline-block;transition:transform .2s}
+.wcard:hover .wcard-arrow{transform:translateX(4px)}
+#overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:999;padding:24px;overflow-y:auto;backdrop-filter:blur(4px)}
+#overlay.open{display:flex;align-items:flex-start;justify-content:center}
+.modal{background:#fff;border-radius:20px;max-width:800px;width:100%;padding:32px;box-shadow:0 20px 60px rgba(0,0,0,.3);margin:auto}
+.modal-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px}
+.modal-header-left{flex:1}
+.modal-cat-badge{display:inline-block;padding:5px 14px;border-radius:20px;font-size:.72rem;font-weight:700;color:#fff;letter-spacing:.5px;margin-bottom:10px;text-transform:uppercase}
+.modal h2{font-family:'Abril Fatface',serif;font-size:2rem;color:#1a1a2e}
+.modal-x{background:none;border:2px solid #eee;border-radius:50%;width:38px;height:38px;font-size:1rem;cursor:pointer;color:#888;transition:all .2s;flex-shrink:0}
+.modal-x:hover{background:#e8407a;border-color:#e8407a;color:#fff}
+.modal-desc{background:#fff8fb;border-left:4px solid #e8407a;padding:14px 18px;border-radius:0 10px 10px 0;font-size:.9rem;color:#444;line-height:1.7;margin-bottom:22px}
+.modal-imgs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px}
+.modal-imgs.single-img{grid-template-columns:1fr;max-width:480px;margin:0 auto 24px}
+.modal-imgs img{width:100%;border-radius:10px;object-fit:cover;height:200px;transition:transform .2s;cursor:zoom-in}
+.modal-imgs img:hover{transform:scale(1.02)}
+.modal-logos-section{margin-top:4px}
+.modal-logos-label{font-size:.72rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:#5bb8f5;margin-bottom:16px;display:flex;align-items:center;gap:10px;padding-top:8px;border-top:2px solid #f0f8ff}
+.logos-grid{display:flex;gap:16px;flex-wrap:wrap}
+.logo-pill{background:#f8f8f8;border-radius:14px;padding:20px 24px;display:flex;align-items:center;justify-content:center;min-width:140px;min-height:100px;box-shadow:0 2px 10px rgba(0,0,0,.08);border:1.5px solid #eee;transition:all .2s}
+.logo-pill:hover{box-shadow:0 6px 20px rgba(0,0,0,.14);transform:translateY(-2px)}
+.logo-pill img{max-width:120px;max-height:72px;object-fit:contain}
+.creator-hero{background:linear-gradient(135deg,#5bb8f5 0%,#e8407a 100%);padding:52px 48px 52px;position:relative;overflow:hidden}
+.creator-hero::after{content:'✦  GRAPHIC DESIGNER  ✦  BRAND CREATOR  ✦  MADI HOUGE  ✦  OPEN TO WORK';position:absolute;bottom:10px;left:0;right:0;font-size:.65rem;font-weight:700;letter-spacing:3px;color:rgba(255,255,255,.3);text-align:center;text-transform:uppercase}
+.creator-hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.2);border:1.5px solid rgba(255,255,255,.45);color:#fff;font-size:.78rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:7px 18px;border-radius:30px;margin-bottom:18px;backdrop-filter:blur(6px)}
+.creator-hero-title{font-family:'Abril Fatface',serif;font-size:3.8rem;color:#fff;line-height:.95;margin-bottom:12px}
+.creator-hero-title .sub{display:block;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:2rem;color:rgba(255,255,255,.85)}
+.creator-hero-note{font-family:'Caveat',cursive;font-size:1.4rem;color:rgba(255,255,255,.92);margin-top:14px;display:inline-block;background:rgba(255,255,255,.15);padding:4px 18px;border-radius:20px}
+.creator-hero-stars{position:absolute;top:16px;right:48px;font-size:2.5rem;opacity:.3;letter-spacing:10px}
+.creator-about{background:#fff0f6;padding:60px 48px}
+.creator-about-inner{display:grid;grid-template-columns:1fr 1.3fr;gap:50px;align-items:start;max-width:960px;margin:0 auto}
+.creator-photo-wrap{position:relative}
+.creator-photo-wrap img{width:100%;border-radius:20px;object-fit:cover;object-position:center top;height:440px;box-shadow:0 8px 32px rgba(232,64,122,.2);display:block}
+.photo-star{position:absolute;top:-14px;right:-14px;font-size:2.2rem;color:#e8407a;filter:drop-shadow(0 0 8px rgba(232,64,122,.5))}
+.photo-note{position:absolute;bottom:-14px;left:-10px;background:#5bb8f5;color:#fff;font-family:'Caveat',cursive;font-size:1.1rem;padding:8px 16px;border-radius:12px;transform:rotate(-3deg);box-shadow:0 4px 14px rgba(91,184,245,.45)}
+.creator-bio-tag{display:inline-block;background:#e8407a;color:#fff;font-size:.72rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:5px 14px;border-radius:20px;margin-bottom:16px}
+.creator-bio h2{font-family:'Abril Fatface',serif;font-size:2.4rem;color:#1a1a2e;margin-bottom:18px;line-height:1.1}
+.creator-bio p{color:#555;font-size:.92rem;line-height:1.75;margin-bottom:18px}
+.creator-pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.creator-pill{background:#fff;border:2px solid #ffd6e7;color:#c9315e;font-size:.75rem;font-weight:700;padding:5px 14px;border-radius:20px;transition:all .2s;cursor:default}
+.creator-pill:hover{background:#e8407a;color:#fff;border-color:#e8407a}
+.creator-pill.blue{border-color:#b3dff7;color:#2a7fb5}
+.creator-pill.blue:hover{background:#5bb8f5;color:#fff;border-color:#5bb8f5}
+.stats-bar{background:#5bb8f5;padding:28px 48px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+.stat-item .stat-num{font-family:'Abril Fatface',serif;font-size:2.2rem;color:#fff}
+.stat-item .stat-label{font-size:.75rem;color:rgba(255,255,255,.8);font-weight:600;letter-spacing:.5px;margin-top:4px}
+.creator-skills{background:#fff0f6;padding:50px 48px}
+.skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px 48px;margin-top:28px;max-width:800px}
+.skill-item{margin-bottom:4px}
+.skill-header{display:flex;justify-content:space-between;margin-bottom:6px}
+.skill-name{font-size:.85rem;font-weight:600;color:#1a1a2e}
+.skill-pct{font-size:.85rem;font-weight:700;color:#e8407a}
+.skill-bar{height:8px;background:#ffd6e7;border-radius:10px;overflow:hidden}
+.skill-fill{height:100%;border-radius:10px;background:linear-gradient(90deg,#5bb8f5,#e8407a)}
+.callout-card{background:linear-gradient(135deg,#e8407a,#c9315e);padding:50px 48px;text-align:center}
+.callout-card h2{font-family:'Abril Fatface',serif;font-size:2.2rem;color:#fff;margin-bottom:12px}
+.callout-card p{color:rgba(255,255,255,.85);font-size:.95rem;max-width:500px;margin:0 auto 24px}
+.callout-btn{display:inline-block;background:#fff;color:#e8407a;font-weight:700;padding:12px 32px;border-radius:30px;text-decoration:none;font-size:.9rem;letter-spacing:.5px;transition:all .2s;cursor:pointer;border:none}
+.callout-btn:hover{background:#1a1a2e;color:#fff;transform:translateY(-2px)}
+.contact-hero{background:#e8407a;padding:60px 48px}
+.contact-hero h1{font-family:'Abril Fatface',serif;font-size:3rem;color:#fff;margin-bottom:8px}
+.contact-hero p{color:rgba(255,255,255,.85)}
+.contact-main{background:#ffd6e7;padding:50px 48px;display:grid;grid-template-columns:1.4fr 1fr;gap:40px}
+.contact-form-card{background:#fff;border-radius:16px;padding:32px;box-shadow:0 4px 20px rgba(232,64,122,.12)}
+.contact-form-card h2{font-family:'Abril Fatface',serif;font-size:1.6rem;color:#1a1a2e;margin-bottom:20px}
+.form-group{margin-bottom:16px}
+.form-group label{font-size:.78rem;font-weight:600;color:#444;display:block;margin-bottom:5px;letter-spacing:.5px}
+.form-group input,.form-group textarea{width:100%;padding:10px 14px;border:1.5px solid #ffd6e7;border-radius:10px;font-family:'Inter',sans-serif;font-size:.88rem;color:#333;background:#fdf9fb;transition:border-color .2s}
+.form-group input:focus,.form-group textarea:focus{outline:none;border-color:#e8407a}
+.form-group textarea{resize:vertical;min-height:100px}
+.form-submit{background:#e8407a;color:#fff;border:none;padding:12px 28px;border-radius:30px;font-weight:700;font-size:.88rem;cursor:pointer;transition:all .2s;letter-spacing:.5px}
+.form-submit:hover{background:#c9315e;transform:translateY(-2px)}
+.contact-info-panel{background:#fff;border-radius:16px;padding:28px;box-shadow:0 4px 20px rgba(232,64,122,.12)}
+.contact-info-panel h3{font-weight:700;font-size:1rem;color:#1a1a2e;margin-bottom:16px}
+.contact-item{display:flex;align-items:center;gap:10px;margin-bottom:14px;font-size:.85rem;color:#555}
+.contact-icon{font-size:1.1rem;width:28px}
+.contact-social-panel{background:#5bb8f5;border-radius:16px;padding:24px;margin-top:16px;text-align:center}
+.contact-social-panel h3{color:#fff;font-weight:700;margin-bottom:14px;font-size:.9rem}
+.social-handle{font-family:'Caveat',cursive;font-size:1.4rem;color:#fff;font-weight:700}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pacifico&amp;family=Dancing+Script:wght@700&amp;family=Lobster&amp;family=Bebas+Neue&amp;display=swap"><style>
+/* ===== MOBILE RESPONSIVE (phone only, max 640px) ===== */
+
+/* Hamburger button - hidden on desktop/tablet */
+#hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+  z-index: 200;
+}
+#hamburger span {
+  display: block;
+  width: 24px;
+  height: 2.5px;
+  background: #1a1a2e;
+  border-radius: 2px;
+  transition: all .3s;
+}
+
+/* Mobile menu slide-in */
+#mobile-menu {
+  display: none;
+  position: fixed;
+  top: 0;
+  right: -280px;
+  width: 260px;
+  height: 100vh;
+  background: #fff;
+  z-index: 500;
+  flex-direction: column;
+  padding: 60px 32px 32px;
+  box-shadow: -4px 0 20px rgba(0,0,0,.15);
+  transition: right .3s ease;
+  gap: 0;
+}
+#mobile-menu.open { right: 0; }
+#mobile-menu a {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #1a1a2e;
+  text-decoration: none;
+  padding: 16px 0;
+  border-bottom: 1px solid #f0f0f0;
+  display: block;
+  transition: color .2s;
+}
+#mobile-menu a:hover { color: #e8407a; }
+#mobile-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: none;
+  border: none;
+  font-size: 1.4rem;
+  cursor: pointer;
+  color: #888;
+}
+#mobile-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.4);
+  z-index: 400;
+  backdrop-filter: blur(2px);
+}
+#mobile-overlay.open { display: block; }
+
+@media (max-width: 640px) {
+  /* Show hamburger, hide nav links */
+  #hamburger { display: flex !important; }
+  /* mobile menu shown via JS only */
+  #nav-links { display: none !important; }
+
+  /* NAV */
+  nav { padding: 10px 16px; }
+  .nav-logo { font-size: 1.1rem; }
+
+  /* FOLDER OUTER */
+  .folder-outer { padding: 12px 12px 0; }
+
+  /* FOLDER TABS */
+  .folder-tabs-row { display: none; }
+  .tab-bridge { display: none; }
+
+  /* FOLDER BODY - clean, simple on mobile */
+  .folder-body {
+    min-height: 420px;
+    border-radius: 14px;
+    padding: 16px;
+  }
+
+  /* Hide ALL corner photos on mobile - keep folder clean */
+  .folder-body > div[style*="position:absolute"][style*="top:20px"],
+  .folder-body > div[style*="position:absolute"][style*="bottom:"] {
+    display: none !important;
+  }
+
+  /* Mobile sticky notes - also hide to keep clean */
+  .stickies-row { display: none !important; }
+
+  /* Available badge - position it nicer */
+  .avail-badge {
+    bottom: 14px;
+    right: 14px;
+    padding: 8px 12px;
+  }
+
+  /* FOLDER CENTER TEXT */
+  .folder-center {
+    width: 90%;
+  }
+  .folder-title {
+    font-size: clamp(3.5rem, 18vw, 5.5rem);
+    letter-spacing: -1px;
+  }
+  .folder-sub { font-size: 1rem; }
+
+  /* Folder note - adjust position */
+  .folder-note {
+    top: 14%;
+    min-width: 160px;
+    padding: 8px 14px;
+  }
+  .folder-note p { font-size: .95rem; }
+
+  /* Mobile nav tabs row inside folder - show mobile tab row */
+  .mobile-tabs-row {
+    display: flex !important;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 12px;
+    padding: 0 8px;
+  }
+  .mobile-tab {
+    padding: 7px 14px;
+    font-weight: 700;
+    font-size: .7rem;
+    cursor: pointer;
+    border-radius: 20px;
+    background: #e8407a;
+    color: #fff;
+    border: none;
+    letter-spacing: .3px;
+    font-family: 'Inter', sans-serif;
+    transition: all .2s;
+  }
+  .mobile-tab:hover, .mobile-tab.active { background: #c9315e; }
+
+  /* TICKER */
+  .ticker-inner span { font-size: .7rem; padding: 0 16px; }
+
+  /* SERVICES */
+  .services-section { padding: 40px 20px; }
+  .services-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .service-card { padding: 16px 12px; }
+  .section-title { font-size: 1.6rem; }
+
+  /* FEATURED */
+  .featured-section { padding: 40px 20px; }
+  .featured-grid { grid-template-columns: 1fr; gap: 16px; }
+
+  /* QUOTE BAND */
+  .quote-band { padding: 32px 20px; }
+  .quote-band blockquote { font-size: 1.3rem; }
+
+  /* FOOTER */
+  footer { padding: 36px 20px; }
+  .footer-inner {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  /* WORK PAGE */
+  .work-hero { padding: 40px 20px 32px; }
+  .work-hero h1 { font-size: 2.2rem; }
+  .work-main { padding: 32px 20px; }
+  .work-grid { grid-template-columns: 1fr; gap: 16px; }
+  .wcard-img { height: 180px; }
+
+  /* PROJECT MODAL */
+  #overlay { padding: 12px; }
+  .modal { padding: 20px 16px; border-radius: 14px; }
+  .modal h2 { font-size: 1.5rem; }
+  .modal-imgs { grid-template-columns: 1fr; gap: 10px; }
+  .modal-imgs img { height: 200px; }
+  .logos-grid { gap: 10px; }
+  .logo-pill { min-width: 90px; min-height: 70px; padding: 12px 14px; }
+  .logo-pill img { max-width: 80px; max-height: 52px; }
+
+  /* CREATOR PAGE */
+  .creator-hero { padding: 36px 20px 40px; }
+  .creator-hero-title { font-size: 2.5rem; }
+  .creator-hero-title .sub { font-size: 1.3rem; }
+  .creator-hero-stars { display: none; }
+  .creator-about { padding: 36px 20px; }
+  .creator-about-inner {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .creator-photo-wrap img { height: 300px; }
+  .photo-star { top: -10px; right: -10px; font-size: 1.5rem; }
+  .photo-note { font-size: .9rem; padding: 6px 12px; }
+  .creator-bio h2 { font-size: 1.8rem; }
+  .stats-bar {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    padding: 24px 20px;
+  }
+  .creator-skills { padding: 36px 20px; }
+  .skills-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .callout-card { padding: 36px 20px; }
+  .callout-card h2 { font-size: 1.6rem; }
+
+  /* CONTACT PAGE */
+  .contact-hero { padding: 40px 20px; }
+  .contact-hero h1 { font-size: 2.2rem; }
+  .contact-main {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 32px 20px;
+  }
+  .contact-form-card { padding: 22px 18px; }
+}
+</style><style data-v="15">
+/* ===== iPad RESPONSIVE (641px - 1024px) ===== */
+@media (min-width: 641px) and (max-width: 1024px) {
+  /* Show hamburger on iPad */
+  #hamburger { display: block !important; }
+
+  /* Hide folder tabs on iPad */
+  .folder-tabs { display: none !important; }
+
+  /* Adjust nav - no links since hamburger handles it */
+  .nav-links { display: none !important; }
+
+  /* Folder adjustments for iPad */
+  .folder-outer { margin: 0 24px; }
+  .folder-body { min-height: 500px; }
+  .fc-corner { width: 160px; }
+  .fc-photo { width: 155px; height: 120px; }
+  .folder-title { font-size: clamp(4rem, 10vw, 7rem); }
+
+  /* Nav bar */
+  .nav-inner { padding: 0 24px; }
+}
+
+/* ===== Override: hide mobile-tabs-row on ALL sizes (removed from DOM) ===== */
+.mobile-tabs-row { display: none !important; }
+</style><style data-v="16-animations">
+/* ============================================
+   MADI DESIGNS v16 — ANIMATIONS
+   Desktop + iPad only (min-width: 641px)
+   ============================================ */
+
+@media (min-width: 641px) {
+
+  /* ---------- KEYFRAMES ---------- */
+
+  @keyframes folderFloat {
+    0%   { opacity: 0; transform: translateY(40px) scale(0.97); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  @keyframes stickyWiggle {
+    0%,100% { transform: rotate(-2deg); }
+    25%     { transform: rotate(1deg) scale(1.04); }
+    75%     { transform: rotate(-3deg); }
+  }
+
+  @keyframes badgePulse {
+    0%,100% { box-shadow: 0 4px 18px rgba(232,64,122,.25); }
+    50%     { box-shadow: 0 6px 28px rgba(232,64,122,.55); }
+  }
+
+  @keyframes floatY {
+    0%,100% { transform: translateY(0px); }
+    50%     { transform: translateY(-7px); }
+  }
+
+  @keyframes fadeUp {
+    0%   { opacity: 0; transform: translateY(36px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeLeft {
+    0%   { opacity: 0; transform: translateX(-36px); }
+    100% { opacity: 1; transform: translateX(0); }
+  }
+
+  @keyframes fadeRight {
+    0%   { opacity: 0; transform: translateX(36px); }
+    100% { opacity: 1; transform: translateX(0); }
+  }
+
+  @keyframes popIn {
+    0%   { opacity: 0; transform: scale(0.85); }
+    70%  { transform: scale(1.04); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+
+  @keyframes tickerScroll {
+    /* already exists — just make sure not overridden */
+  }
+
+  @keyframes photoCornerIn {
+    0%   { opacity: 0; transform: translateY(-20px) rotate(var(--rot,0deg)) scale(0.88); }
+    100% { opacity: 1; transform: translateY(0) rotate(var(--rot,0deg)) scale(1); }
+  }
+
+  @keyframes navLogoWobble {
+    0%,100% { letter-spacing: normal; }
+    50%     { letter-spacing: 1px; }
+  }
+
+  /* ---------- FOLDER ENTRANCE ---------- */
+  .folder-outer {
+    animation: folderFloat 0.9s cubic-bezier(.22,.68,0,1.2) both;
+  }
+
+  /* ---------- CORNER PHOTOS ---------- */
+  .fc-corner:nth-child(1) {
+    --rot: -4deg;
+    animation: photoCornerIn 0.7s 0.3s cubic-bezier(.22,.68,0,1.2) both;
+  }
+  .fc-corner:nth-child(2) {
+    --rot: 3deg;
+    animation: photoCornerIn 0.7s 0.45s cubic-bezier(.22,.68,0,1.2) both;
+  }
+  .fc-corner:nth-child(3) {
+    --rot: 2deg;
+    animation: photoCornerIn 0.7s 0.55s cubic-bezier(.22,.68,0,1.2) both;
+  }
+  .fc-corner:nth-child(4) {
+    --rot: -3deg;
+    animation: photoCornerIn 0.7s 0.65s cubic-bezier(.22,.68,0,1.2) both;
+  }
+
+  /* ---------- STICKY NOTE FLOAT ---------- */
+  .folder-sticky-note {
+    animation: floatY 4s ease-in-out infinite;
+  }
+
+  /* ---------- AVAILABLE BADGE PULSE ---------- */
+  .avail-badge {
+    animation: badgePulse 2.5s ease-in-out infinite;
+    transition: transform .2s;
+  }
+  .avail-badge:hover {
+    transform: scale(1.06);
+  }
+
+  /* ---------- FOLDER CORNER PHOTOS HOVER ---------- */
+  .fc-corner {
+    transition: transform .3s cubic-bezier(.22,.68,0,1.2), box-shadow .3s;
+    cursor: pointer;
+  }
+  .fc-corner:hover {
+    transform: scale(1.08) rotate(0deg) !important;
+    box-shadow: 0 12px 32px rgba(0,0,0,.22);
+    z-index: 20;
+  }
+
+  /* ---------- NAV LOGO HOVER ---------- */
+  .nav-logo {
+    transition: transform .25s, color .25s;
+  }
+  .nav-logo:hover {
+    transform: scale(1.06) rotate(-1deg);
+  }
+
+  /* ---------- FOLDER TABS HOVER ---------- */
+  .ftab {
+    transition: background .2s, color .2s, transform .15s !important;
+  }
+  .ftab:hover {
+    transform: translateY(-2px) !important;
+  }
+
+  /* ---------- SERVICES SECTION ---------- */
+  .service-card {
+    transition: transform .3s cubic-bezier(.22,.68,0,1.2), box-shadow .3s, border-color .3s;
+  }
+  .service-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 16px 40px rgba(91,184,245,.22);
+    border-color: #5bb8f5;
+  }
+
+  /* ---------- FEATURED CARDS HOVER ---------- */
+  .feat-card {
+    transition: transform .3s cubic-bezier(.22,.68,0,1.2), box-shadow .3s;
+    cursor: pointer;
+  }
+  .feat-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 20px 48px rgba(232,64,122,.18);
+  }
+
+  /* ---------- WORK CARDS HOVER ---------- */
+  .wcard {
+    transition: transform .3s cubic-bezier(.22,.68,0,1.2), box-shadow .3s !important;
+  }
+  .wcard:hover {
+    transform: translateY(-10px) scale(1.015) !important;
+    box-shadow: 0 20px 48px rgba(0,0,0,.16) !important;
+  }
+
+  /* ---------- SCROLL FADE-IN UTILITY ---------- */
+  .anim-fade-up {
+    opacity: 0;
+    transform: translateY(36px);
+    transition: opacity .7s ease, transform .7s cubic-bezier(.22,.68,0,1.2);
+  }
+  .anim-fade-left {
+    opacity: 0;
+    transform: translateX(-36px);
+    transition: opacity .7s ease, transform .7s cubic-bezier(.22,.68,0,1.2);
+  }
+  .anim-fade-right {
+    opacity: 0;
+    transform: translateX(36px);
+    transition: opacity .7s ease, transform .7s cubic-bezier(.22,.68,0,1.2);
+  }
+  .anim-pop {
+    opacity: 0;
+    transform: scale(0.9);
+    transition: opacity .55s ease, transform .55s cubic-bezier(.22,.68,0,1.2);
+  }
+  .anim-visible {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  /* ---------- STAGGER DELAYS ---------- */
+  .anim-d1 { transition-delay: .1s !important; }
+  .anim-d2 { transition-delay: .2s !important; }
+  .anim-d3 { transition-delay: .3s !important; }
+  .anim-d4 { transition-delay: .4s !important; }
+  .anim-d5 { transition-delay: .5s !important; }
+  .anim-d6 { transition-delay: .6s !important; }
+
+  /* ---------- CREATOR PAGE BIO PHOTO HOVER ---------- */
+  .creator-photo-wrap img {
+    transition: transform .4s cubic-bezier(.22,.68,0,1.2), box-shadow .4s;
+  }
+  .creator-photo-wrap:hover img {
+    transform: scale(1.03) rotate(-1deg);
+    box-shadow: 0 20px 50px rgba(232,64,122,.22);
+  }
+
+  /* ---------- SKILL BAR ANIMATION ---------- */
+  .skill-fill {
+    transition: width 1.2s cubic-bezier(.22,.68,0,1.2) !important;
+  }
+  .skill-fill-init {
+    width: 0% !important;
+  }
+
+  /* ---------- QUOTE BAND SPARKLE ---------- */
+  .quote-band blockquote {
+    transition: transform .3s;
+  }
+  .quote-band:hover blockquote {
+    transform: scale(1.02);
+  }
+
+  /* ---------- CONTACT FORM FIELD FOCUS LIFT ---------- */
+  .contact-form input,
+  .contact-form textarea {
+    transition: transform .2s, box-shadow .2s, border-color .2s !important;
+  }
+  .contact-form input:focus,
+  .contact-form textarea:focus {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(232,64,122,.15);
+  }
+
+  /* ---------- SUBMIT BUTTON BOUNCE ---------- */
+  .contact-form button[type="submit"] {
+    transition: transform .2s cubic-bezier(.22,.68,0,1.2), box-shadow .2s !important;
+  }
+  .contact-form button[type="submit"]:hover {
+    transform: translateY(-3px) scale(1.04);
+    box-shadow: 0 10px 28px rgba(232,64,122,.35);
+  }
+  .contact-form button[type="submit"]:active {
+    transform: scale(0.97);
+  }
+
+  /* ---------- FOOTER LINKS HOVER ---------- */
+  footer a {
+    transition: color .2s, transform .2s;
+    display: inline-block;
+  }
+  footer a:hover {
+    transform: translateX(3px);
+    color: #5bb8f5 !important;
+  }
+
+  /* ---------- LOGO PILLS HOVER (in modal) ---------- */
+  .logo-pill {
+    transition: transform .25s cubic-bezier(.22,.68,0,1.2), box-shadow .25s !important;
+  }
+  .logo-pill:hover {
+    transform: translateY(-6px) scale(1.06) !important;
+    box-shadow: 0 12px 28px rgba(0,0,0,.14) !important;
+  }
+
+  /* ---------- SECTION TITLE UNDERLINE REVEAL ---------- */
+  .section-title {
+    position: relative;
+    display: inline-block;
+  }
+
+} /* end @media min-width 641px */
+</style><script data-v="16-anim-js">
+(function() {
+  // Only run on desktop/iPad
+  if (window.innerWidth < 641) return;
+
+  // Elements to animate on scroll
+  function setupScrollAnimations() {
+    if (window.innerWidth < 641) return;
+
+    // Service cards - fade up with stagger
+    document.querySelectorAll('.service-card').forEach((el, i) => {
+      el.classList.add('anim-fade-up', 'anim-d' + (i+1));
+    });
+
+    // Section titles - fade up
+    document.querySelectorAll('.section-title').forEach(el => {
+      el.classList.add('anim-fade-up');
+    });
+
+    // Featured cards - pop in with stagger
+    document.querySelectorAll('.feat-card').forEach((el, i) => {
+      el.classList.add('anim-pop', 'anim-d' + (i+1));
+    });
+
+    // Work cards - fade up with stagger
+    document.querySelectorAll('.wcard').forEach((el, i) => {
+      el.classList.add('anim-fade-up', 'anim-d' + Math.min(i+1, 6));
+    });
+
+    // Creator about columns
+    const creatorPhoto = document.querySelector('.creator-photo-wrap');
+    const creatorBio = document.querySelector('.creator-bio');
+    if (creatorPhoto) creatorPhoto.classList.add('anim-fade-left');
+    if (creatorBio) creatorBio.classList.add('anim-fade-right');
+
+    // Skill items
+    document.querySelectorAll('.skill-item').forEach((el, i) => {
+      el.classList.add('anim-fade-up', 'anim-d' + Math.min(i+1, 6));
+    });
+
+    // Stats bar items
+    document.querySelectorAll('.stat-item').forEach((el, i) => {
+      el.classList.add('anim-pop', 'anim-d' + (i+1));
+    });
+
+    // Contact form & info
+    const contactForm = document.querySelector('.contact-form');
+    const contactInfo = document.querySelector('.contact-info');
+    if (contactForm) contactForm.classList.add('anim-fade-left');
+    if (contactInfo) contactInfo.classList.add('anim-fade-right');
+
+    // Quote band
+    const qb = document.querySelector('.quote-band blockquote');
+    if (qb) qb.classList.add('anim-fade-up');
+
+    // Footer
+    const footerInner = document.querySelector('.footer-inner');
+    if (footerInner) footerInner.classList.add('anim-fade-up');
+  }
+
+  // Intersection Observer for scroll-triggered reveals
+  function setupObserver() {
+    if (!('IntersectionObserver' in window)) return;
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('anim-visible');
+
+          // Animate skill bars when they come into view
+          if (entry.target.classList.contains('skill-item')) {
+            const fill = entry.target.querySelector('.skill-fill');
+            if (fill && fill.dataset.width) {
+              setTimeout(() => {
+                fill.style.width = fill.dataset.width;
+              }, 100);
+            }
+          }
+
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    // Observe all animatable elements
+    document.querySelectorAll('.anim-fade-up, .anim-fade-left, .anim-fade-right, .anim-pop').forEach(el => {
+      observer.observe(el);
+    });
+  }
+
+  // Store skill bar widths and reset to 0 for animation
+  function setupSkillBars() {
+    document.querySelectorAll('.skill-fill').forEach(fill => {
+      const currentWidth = fill.style.width || window.getComputedStyle(fill).width;
+      fill.dataset.width = currentWidth;
+      fill.classList.add('skill-fill-init');
+    });
+  }
+
+  // Run on page switch (SP function hook)
+  const _originalSP = window.SP;
+  if (typeof _originalSP === 'function') {
+    window.SP = function(page) {
+      _originalSP(page);
+      // Re-setup after page switch with small delay
+      setTimeout(() => {
+        setupScrollAnimations();
+        setupSkillBars();
+        setupObserver();
+        // Immediately show above-fold elements
+        setTimeout(() => {
+          document.querySelectorAll('.services-section .anim-fade-up, .featured-section .anim-fade-up, .featured-section .anim-pop').forEach(el => {
+            const rect = el.getBoundingClientRect();
+            if (rect.top < window.innerHeight) {
+              el.classList.add('anim-visible');
+            }
+          });
+        }, 50);
+      }, 80);
+    };
+  }
+
+  // Initial setup
+  setupScrollAnimations();
+  setupSkillBars();
+  setupObserver();
+
+  // Also trigger visibility check on scroll
+  window.addEventListener('scroll', () => {
+    // handled by observer
+  }, {passive: true});
+
+  // Handle window resize - disable on mobile
+  window.addEventListener('resize', () => {
+    if (window.innerWidth < 641) {
+      // Remove all animation classes on mobile
+      document.querySelectorAll('.anim-fade-up, .anim-fade-left, .anim-fade-right, .anim-pop').forEach(el => {
+        el.classList.remove('anim-fade-up', 'anim-fade-left', 'anim-fade-right', 'anim-pop', 'anim-visible');
+        el.style.opacity = '';
+        el.style.transform = '';
+      });
+    }
+  }, {passive: true});
+
+})();
+</script><style data-v="17-touch-fix">
+/* ===== SAFARI IOS TOUCH FIX ===== */
+/* Ensure all interactive elements respond to touch */
+
+/* Prevent 300ms tap delay on all elements */
+* {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* Restore scroll for scrollable containers */
+body, .work-main, .work-grid, #overlay, .modal {
+  touch-action: auto;
+}
+
+/* Ensure clickable DIVs are treated as interactive on iOS Safari */
+.wcard,
+.feat-card,
+.fc-corner,
+.service-card,
+.logo-pill {
+  cursor: pointer;
+  -webkit-tap-highlight-color: rgba(232, 64, 122, 0.1);
+  touch-action: manipulation;
+}
+
+/* Buttons always clickable */
+button, .ftab, #hamburger, .modal-close, .mobile-tab {
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-appearance: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Nav links */
+.nav-links a, footer a {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+</style><style data-v="18-mobile-fix">
+/* ========================================
+   v18 - MOBILE NAV FIX
+   Override bad rules from previous versions
+   ======================================== */
+
+/* 
+ * CRITICAL FIX: Mobile menu must be display:none by default.
+ * The media query was incorrectly setting it to display:flex always.
+ * Now only JS (openMobileMenu/closeMobileMenu) controls visibility.
+ */
+#mobile-menu {
+  display: none !important;
+}
+#mobile-menu.open {
+  display: flex !important;
+}
+
+/* 
+ * CRITICAL FIX: Hamburger must be hidden on desktop via inline-safe method.
+ * Remove the inline style approach - use CSS only.
+ * Desktop (>1024px): hidden
+ * iPad (641-1024px): visible  
+ * Mobile (≤640px): visible
+ */
+
+/* Desktop: hide hamburger */
+@media (min-width: 1025px) {
+  #hamburger { display: none !important; }
+}
+
+/* iPad + Mobile: show hamburger */
+@media (max-width: 1024px) {
+  #hamburger { 
+    display: flex !important; 
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    z-index: 200;
+  }
+  /* Hide folder tabs on tablet+mobile */
+  .folder-tabs-row { display: none !important; }
+  .tab-bridge { display: none !important; }
+  .nav-links { display: none !important; }
+}
+
+/* Mobile only (≤640px): folder corner photos + stickies hidden */
+@media (max-width: 640px) {
+  .fc-corner { display: none !important; }
+  .stickies-row { display: none !important; }
+}
+
+/* Desktop (>1024px): ensure folder tabs show */
+@media (min-width: 1025px) {
+  .folder-tabs-row { display: flex !important; }
+}
+</style></head><body style=""><div id="mobile-menu" class="" style="">
+  <button id="mobile-close" style="touch-action: manipulation; -webkit-tap-highlight-color: transparent;" data-wired19="1" onclick="var m=document.getElementById(&quot;mobile-menu&quot;); m.style.removeProperty(&quot;display&quot;); m.classList.remove(&quot;open&quot;);">✕</button>
+  <a href="#" style="touch-action: manipulation; -webkit-tap-highlight-color: transparent; cursor: pointer;" data-wired19="1" onclick="event.preventDefault(); document.getElementById(&quot;mobile-menu&quot;).classList.remove(&quot;open&quot;); document.getElementById(&quot;mobile-menu&quot;).style.removeProperty(&quot;display&quot;); SP(&quot;home&quot;)">Home</a>
+  <a href="#" style="touch-action: manipulation; -webkit-tap-highlight-color: transparent; cursor: pointer;" data-wired19="1" onclick="event.preventDefault(); document.getElementById(&quot;mobile-menu&quot;).classList.remove(&quot;open&quot;); document.getElementById(&quot;mobile-menu&quot;).style.removeProperty(&quot;display&quot;); SP(&quot;work&quot;)">Work</a>
+  <a href="#" style="touch-action: manipulation; -webkit-tap-highlight-color: transparent; cursor: pointer;" data-wired19="1" onclick="event.preventDefault(); document.getElementById(&quot;mobile-menu&quot;).classList.remove(&quot;open&quot;); document.getElementById(&quot;mobile-menu&quot;).style.removeProperty(&quot;display&quot;); SP(&quot;about&quot;)">The Creator</a>
+  <a href="#" style="touch-action: manipulation; -webkit-tap-highlight-color: transparent; cursor: pointer;" data-wired19="1" onclick="event.preventDefault(); document.getElementById(&quot;mobile-menu&quot;).classList.remove(&quot;open&quot;); document.getElementById(&quot;mobile-menu&quot;).style.removeProperty(&quot;display&quot;); SP(&quot;contact&quot;)">Contact</a>
+</div><div id="mobile-overlay" class="" data-touch-fixed="1" data-wired19="1" style=""></div>
+<nav id="main-nav">
+  <div class="nav-logo" style="font-family: Pacifico, cursive; font-size: 1.25rem; letter-spacing: 0px;" data-touch-fixed="1" data-wired19="1" onclick="SP(&quot;home&quot;)">Madi Designs</div>
+  <div class="nav-links" id="nav-links" style="display: none;">
+    <a href="#" id="nl-home" onclick="event.preventDefault(); SP(&quot;home&quot;)" class="active">Home</a>
+    <a href="#" id="nl-work" onclick="event.preventDefault(); SP(&quot;work&quot;)" class="">Work</a>
+    <a href="#" id="nl-about" onclick="event.preventDefault(); SP(&quot;about&quot;)" class="">The Creator</a>
+    <a href="#" id="nl-contact" onclick="event.preventDefault(); SP(&quot;contact&quot;)" class="">Contact</a>
+  </div>
+<button id="hamburger" aria-label="Menu" style="touch-action: manipulation; -webkit-tap-highlight-color: transparent;" type="button" data-wired19="1" aria-expanded="false" onclick="var m=document.getElementById(&quot;mobile-menu&quot;); m.style.display=&quot;flex&quot;; m.classList.add(&quot;open&quot;);"><span></span><span></span><span></span></button></nav>
+
+<div id="overlay" class="" style="">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-header-left">
+        <div class="modal-cat-badge" id="m-cat" style="background: rgb(99, 102, 241);">Illustration</div>
+        <h2 id="m-title">In My Head</h2>
+      </div>
+      <button class="modal-x" onclick="var ov=document.getElementById(&quot;overlay&quot;); ov.classList.remove(&quot;open&quot;); document.body.style.overflow=&quot;&quot;;" style="touch-action: manipulation; -webkit-tap-highlight-color: transparent;">✕</button>
+    </div>
+    <div class="modal-body">
+      <p class="modal-desc" id="m-desc">"In My Head — Things Go Dark" is a powerful poster exploring the inner world through striking collage-style illustration and street poster aesthetics. Texture, layering, and high-contrast imagery communicate themes of mental depth and emotional complexity.</p>
+      <div id="m-imgs" class="modal-imgs single-img"><img src="https://dkemhji6i1k0x.cloudfront.net/000_clients/3701845/page/in-my-headddddd-9b5516.png" alt="In My Head"></div>
+      <div class="modal-logos-section" id="m-logos-section" style="display: none;">
+        <div class="modal-logos-label">✦ Logos</div>
+        <div class="logos-grid" id="m-logos"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="page-home" class="page active">
+  <div class="folder-outer" id="folder-outer">
+    <div class="folder-tabs-row">
+      <div class="folder-tabs" id="folder-tabs">
+        <button class="ftab active" id="ft-home" onclick="SP(&quot;home&quot;)" style="touch-action: manipulation; -webkit-tap-highlight-color: transparent; appearance: none;">Home</button>
+        <button class="ftab" id="ft-work" onclick="SP(&quot;work&quot;)" style="touch-action: manipulation; -webkit-tap-highlight-color: transparent; appearance: none;">Work</button>
+        <button class="ftab" id="ft-about" onclick="SP(&quot;about&quot;)" style="touch-action: manipulation; -webkit-tap-highlight-color: transparent; appearance: none;">The Creator</button>
+        <button class="ftab" id="ft-contact" onclick="SP(&quot;contact&quot;)" style="touch-action: manipulation; -webkit-tap-highlight-color: transparent; appearance: none;">Contact</button>
+      </div>
+    </div>
+    <div class="tab-bridge" id="tab-bridge" style="width: 406px; margin-left: auto;"></div>
+    <div class="folder-body">
+      <div style="position:absolute;top:20px;left:20px;z-index:4">
+        <img class="fc-photo" src="https://dkemhji6i1k0x.cloudfront.net/000_clients/3701845/page/store-final-dba979.jpg" alt="Lilac" style="transform:rotate(-3deg)">
+        <div class="fc-label" style="transform:rotate(-3deg)">LILAC</div>
+      </div>
+      <div style="position:absolute;top:20px;right:20px;z-index:4">
+        <img class="fc-photo" src="https://dkemhji6i1k0x.cloudfront.net/000_clients/3701845/page/img-6093-2-c2781a.jpg" alt="Madi Houge" style="transform: rotate(2.5deg); object-position: center top;">
+        <div class="fc-label" style="transform:rotate(2.5deg)">MADI HOUGE</div>
+      </div>
+      <div style="position:absolute;bottom:155px;left:20px;z-index:4">
+        <img class="fc-photo" src="https://dkemhji6i1k0x.cloudfront.net/000_clients/3701845/page/box-packaging-e91d1a.png" alt="Cowgirls" style="transform:rotate(2deg)">
+        <div class="fc-label" style="transform:rotate(2deg)">COWGIRLS &amp; ANGELS</div>
+      </div>
+      <div style="position:absolute;bottom:155px;right:20px;z-index:4">
+        <img class="fc-photo" src="https://dkemhji6i1k0x.cloudfront.net/000_clients/3701845/page/in-my-headddddd-9b5516.png" alt="In My Head" style="transform:rotate(-2.5deg)">
+        <div class="fc-label" style="transform:rotate(-2.5deg)">IN MY HEAD</div>
+      </div>
+      <div class="folder-center">
+        <div class="folder-title">portfolio</div>
+        <div class="folder-sub">Graphic Design ✦ Madi Houge</div>
+      </div>
+      <div class="folder-note" style="top: 16%; z-index: 10;">
+        <p>hey! welcome to<br>my creative world ✨</p>
+      </div>
+      <div class="stickies-row">
+        <div class="sticky-yellow">
+          <h4>TO DO ✓</h4>
+          <ul>
+            <li>Brand identity</li>
+            <li>Logo design</li>
+            <li>Packaging</li>
+            <li>Illustration</li>
+            <li>Portfolio ✦</li>
+          </ul>
+        </div>
+        <div class="sticky-green">
+          <h4>REMEMBER! 📌</h4>
+          Design is how<br>it feels, not just<br>how it looks!
+        </div>
+      </div>
+      <div class="avail-badge">
+        <div class="badge-label">Available ✦</div>
+        <div class="badge-status">OPEN TO OPPORTUNITIES</div>
+      </div>
+    </div>
+  </div>
+  <div class="ticker-wrap">
+    <div class="ticker-inner">
+      <span>GRAPHIC DESIGNER ✦</span><span>BRAND IDENTITY ✦</span><span>PACKAGING DESIGN ✦</span><span>ILLUSTRATION ✦</span><span>AVAILABLE FOR WORK ✦</span><span>MINNESOTA ➜ ARIZONA ✦</span><span>GRAPHIC DESIGNER ✦</span><span>BRAND IDENTITY ✦</span><span>PACKAGING DESIGN ✦</span><span>ILLUSTRATION ✦</span><span>AVAILABLE FOR WORK ✦</span><span>MINNESOTA ➜ ARIZONA ✦</span>
+    </div>
+  </div>
+  <div class="services-section">
+    <div class="section-label">What I Do</div>
+    <div class="section-title anim-fade-up anim-visible">Design Services</div>
+    <div class="section-sub">From brand identities to packaging, I create work that's bold, intentional, and actually looks good.</div>
+    <div class="services-grid">
+      <div class="service-card anim-d1 anim-fade-up anim-visible"><div class="service-icon">🎨</div><h3>Brand Identity</h3><p>Logos, color systems, typography — the full package.</p></div>
+      <div class="service-card anim-d2 anim-fade-up anim-visible"><div class="service-icon">📦</div><h3>Packaging Design</h3><p>Packaging that stands out on any shelf.</p></div>
+      <div class="service-card anim-d3 anim-fade-up anim-visible"><div class="service-icon">✏️</div><h3>Illustration</h3><p>Custom artwork with personality and punch.</p></div>
+      <div class="service-card anim-d4 anim-fade-up anim-visible"><div class="service-icon">📱</div><h3>Social Media</h3><p>Content that stops the scroll and builds the brand.</p></div>
+    </div>
+  </div>
+  <div class="featured-section">
+    <div class="section-label">Featured</div>
+    <div class="section-title anim-fade-up anim-visible">Recent Work</div>
+    <div class="featured-grid">
+      <div class="feat-card anim-d1 anim-pop anim-visible" style="touch-action: manipulation; -webkit-tap-highlight-color: transparent; cursor: pointer;" data-onclick-backup="OP('lovemads')" data-wired19="1" onclick="OP(&quot;lovemads&quot;)">
+        <img src="https://dkemhji6i1k0x.cloudfront.net/000_clients/3701845/page/stationary-fianl-c5de63.jpg" alt="Love Mads">
+        <div class="feat-card-info"><h3>Love Mads</h3><span>Brand Identity</span></div>
+      </div>
+      <div class="feat-card anim-d2 anim-pop anim-visible" style="touch-action: manipulation; -webkit-tap-highlight-color: transparent; cursor: pointer;" data-onclick-backup="OP('lilac')" data-wired19="1" onclick="OP(&quot;lilac&quot;)">
+        <img src="https://dkemhji6i1k0x.cloudfront.net/000_clients/3701845/page/store-final-dba979.jpg" alt="Lilac Beauty">
+        <div class="feat-card-info"><h3>Lilac Beauty</h3><span>Packaging</span></div>
+      </div>
+      <div class="feat-card anim-d3 anim-pop anim-visible" style="touch-action: manipulation; -webkit-tap-highlight-color: transparent; cursor: pointer;" data-onclick-backup="OP('inmyhead')" data-wired19="1" onclick="OP(&quot;inmyhead&quot;)">
+        <img src="https://dkemhji6i1k0x.cloudfront.net/000_clients/3701845/page/in-my-headddddd-9b5516.png" alt="In My Head">
+        <div class="feat-card-info"><h3>In My Head</h3><span>Illustration</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="quote-band">
+    <blockquote class="anim-fade-up anim-visible">"Good design is obvious. Great design is transparent."</blockquote>
+    <cite>— Madi Houge, Graphic Designer</cite>
+  </div>
+  <footer>
+    <div class="footer-inner anim-fade-up anim-visible">
+      <div class="footer-col"><div class="footer-logo" style="font-family: Pacifico, cursive; font-size: 1.25rem; letter-spacing: 0px;">Madi Designs</div><p class="footer-tagline">Graphic designer crafting bold, intentional work — from brand identities to packaging and beyond.</p></div>
+      <div class="footer-col"><h4>Navigate</h4><a href="#" onclick="SP('home');return false">Home</a><a href="#" onclick="SP('work');return false">Work</a><a href="#" onclick="SP('about');return false">The Creator</a><a href="#" onclick="SP('contact');return false">Contact</a></div>
+      <div class="footer-col"><h4>Say Hello</h4><p>📧 madihouge1124@gmail.com</p><p>📱 (507) 210-4455</p><p>📸 @madi_houge</p><p>📍 Minnesota → Arizona ☀️</p><p style="margin-top:8px;font-size:.75rem;color:#5bb8f5;font-weight:700">Open to Full-Time Roles</p></div>
+    </div>
+    <div class="footer-bottom">© 2025 Madi Houge · All Rights Reserved · Graphic Designer</div>
+  </footer>
+</div>
+<div id="page-work" class="page">
+  <div class="work-hero">
+    <div class="work-hero-label">My Portfolio</div>
+    <h1>Creations ✦</h1>
+    <p>A collection of brand identities, packaging, illustration, and more — every project built with intention.</p>
+  </div>
+  <div class="work-main">
+    <div class="work-main-label">All Projects</div>
+    <div class="work-main-h2">The Work</div>
+    <div class="work-grid">
+      <div class="wcard anim-d1 anim-fade-up anim-visible" style="border-bottom-color: rgb(232, 64, 122); touch-action: manipulation; -webkit-tap-highlight-color: transparent; cursor: pointer;" data-onclick-backup="OP('lovemads')" data-wired19="1" onclick="OP(&quot;lovemads&quot;)">
+        <div class="wcard-img"><img src="https://dkemhji6i1k0x.cloudfront.net/000_clients/3701845/page/stationary-fianl-c5de63.jpg" alt="Love Mads"><div class="wcard-badge" style="background:#e8407a">Brand Identity</div></div>
+        <div class="wcard-info"><h3>Love Mads</h3><div class="wcard-sub">Stationery · Branding · Print</div><div class="wcard-arrow">View Project →</div></div>
+      </div>
+      <div class="wcard anim-d2 anim-fade-up anim-visible" style="border-bottom-color: rgb(232, 64, 122); touch-action: manipulation; -webkit-tap-highlight-color: transparent; cursor: pointer;" data-onclick-backup="OP('carol')" data-wired19="1" onclick="OP(&quot;carol&quot;)">
+        <div class="wcard-img"><img src="https://dkemhji6i1k0x.cloudfront.net/000_clients/3701845/page/white-and-red-wrapping-paper-5f5ff0.jpg" alt="Carol"><div class="wcard-badge" style="background: rgb(232, 64, 122);">Brand Identity</div></div>
+        <div class="wcard-info"><h3>The Carol Project</h3><div class="wcard-sub">Branding · Identity · Print</div><div class="wcard-arrow">View Project →</div></div>
+      </div>
+      <div class="wcard anim-d3 anim-fade-up anim-visible" style="border-bottom-color: rgb(192, 132, 252); touch-action: manipulation; -webkit-tap-highlight-color: transparent; cursor: pointer;" data-onclick-backup="OP('lilac')" data-wired19="1" onclick="OP(&quot;lilac&quot;)">
+        <div class="wcard-img"><img src="https://dkemhji6i1k0x.cloudfront.net/000_clients/3701845/page/store-final-dba979.jpg" alt="Lilac"><div class="wcard-badge" style="background:#c084fc">Packaging</div></div>
+        <div class="wcard-info"><h3>Lilac Beauty</h3><div class="wcard-sub">Packaging · Retail Branding</div><div class="wcard-arrow">View Project →</div></div>
+      </div>
+      <div class="wcard anim-d4 anim-fade-up anim-visible" style="border-bottom-color: rgb(245, 158, 11); touch-action: manipulation; -webkit-tap-highlight-color: transparent; cursor: pointer;" data-onclick-backup="OP('cowgirls')" data-wired19="1" onclick="OP(&quot;cowgirls&quot;)">
+        <div class="wcard-img"><img src="https://dkemhji6i1k0x.cloudfront.net/000_clients/3701845/page/box-packaging-e91d1a.png" alt="Cowgirls"><div class="wcard-badge" style="background:#f59e0b">Packaging</div></div>
+        <div class="wcard-info"><h3>Cowgirls &amp; Angels</h3><div class="wcard-sub">Western Branding · Print</div><div class="wcard-arrow">View Project →</div></div>
+      </div>
+      <div class="wcard anim-d5 anim-fade-up anim-visible" style="border-bottom-color: rgb(167, 139, 250); touch-action: manipulation; -webkit-tap-highlight-color: transparent; cursor: pointer;" data-onclick-backup="OP('emotions')" data-wired19="1" onclick="OP(&quot;emotions&quot;)">
+        <div class="wcard-img"><img src="https://dkemhji6i1k0x.cloudfront.net/000_clients/3701845/page/emotional-poster-mockup-82122f.jpg" alt="Emotions"><div class="wcard-badge" style="background:#a78bfa">Illustration</div></div>
+        <div class="wcard-info"><h3>Emotions</h3><div class="wcard-sub">Poster · Illustration</div><div class="wcard-arrow">View Project →</div></div>
+      </div>
+      <div class="wcard anim-d6 anim-fade-up anim-visible" style="border-bottom-color: rgb(99, 102, 241); touch-action: manipulation; -webkit-tap-highlight-color: transparent; cursor: pointer;" data-onclick-backup="OP('inmyhead')" data-wired19="1" onclick="OP(&quot;inmyhead&quot;)">
+        <div class="wcard-img"><img src="https://dkemhji6i1k0x.cloudfront.net/000_clients/3701845/page/in-my-headddddd-9b5516.png" alt="In My Head"><div class="wcard-badge" style="background:#6366f1">Illustration</div></div>
+        <div class="wcard-info"><h3>In My Head</h3><div class="wcard-sub">Poster · Illustration</div><div class="wcard-arrow">View Project →</div></div>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-col"><div class="footer-logo" style="font-family: Pacifico, cursive; font-size: 1.25rem; letter-spacing: 0px;">Madi Designs</div><p class="footer-tagline">Graphic designer crafting bold, intentional work — from brand identities to packaging and beyond.</p></div>
+      <div class="footer-col"><h4>Navigate</h4><a href="#" onclick="SP('home');return false">Home</a><a href="#" onclick="SP('work');return false">Work</a><a href="#" onclick="SP('about');return false">The Creator</a><a href="#" onclick="SP('contact');return false">Contact</a></div>
+      <div class="footer-col"><h4>Say Hello</h4><p>📧 madihouge1124@gmail.com</p><p>📱 (507) 210-4455</p><p>📸 @madi_houge</p><p>📍 Minnesota → Arizona ☀️</p><p style="margin-top:8px;font-size:.75rem;color:#5bb8f5;font-weight:700">Open to Full-Time Roles</p></div>
+    </div>
+    <div class="footer-bottom">© 2025 Madi Houge · All Rights Reserved · Graphic Designer</div>
+  </footer>
+</div>
+<div id="page-about" class="page">
+  <div class="creator-hero">
+    <div class="creator-hero-stars">✦ ✦ ✦</div>
+    <div class="creator-hero-badge">✦ The Creator ✦</div>
+    <div class="creator-hero-title">
+      Meet Madi
+      <span class="sub">Graphic Designer</span>
+    </div>
+    <div class="creator-hero-note">~ turning ideas into visuals that actually hit ✨</div>
+  </div>
+  <div class="creator-about">
+    <div class="creator-about-inner">
+      <div class="creator-photo-wrap anim-fade-left anim-visible">
+        <img src="https://dkemhji6i1k0x.cloudfront.net/000_clients/3701845/page/img-6093-2-c2781a.jpg" alt="Madi Houge">
+        <div class="photo-star">✦</div>
+        <div class="photo-note">that's me! ☺</div>
+      </div>
+      <div class="creator-bio anim-fade-right anim-visible">
+        <div class="creator-bio-tag">About Me</div>
+        <h2>Hi, I'm Madi Houge!</h2>
+        <p>I'm a graphic designer from Minnesota (soon trading snow for sun in Arizona! ☀️) who's been honing my skills and falling deeper in love with design every single day. Whether it's crafting a brand identity from scratch, dreaming up packaging, or illustrating something that just hits — I'm all in.</p>
+        <p>Right now I'm sharpening every tool in my creative toolkit and looking for a full-time role where I can keep growing, collaborate with a team, and put real intention behind every project. If you're looking for a designer who actually cares about the work — let's talk!</p>
+        <div class="creator-pills">
+          <span class="creator-pill">Brand Identity</span>
+          <span class="creator-pill">Packaging</span>
+          <span class="creator-pill">Illustration</span>
+          <span class="creator-pill blue">Minnesota</span>
+          <span class="creator-pill blue">→ Arizona ☀️</span>
+          <span class="creator-pill">Open to Work!</span>
+        </div>
+        <p style="font-size:.82rem;color:#888;line-height:1.9">📧 madihouge1124@gmail.com<br>📱 (507) 210-4455<br>📸 @madi_houge</p>
+      </div>
+    </div>
+  </div>
+  <div class="stats-bar">
+    <div class="stat-item anim-d1 anim-pop anim-visible"><div class="stat-num">6+</div><div class="stat-label">Projects Completed</div></div>
+    <div class="stat-item anim-d2 anim-pop anim-visible"><div class="stat-num">3+</div><div class="stat-label">Years Designing</div></div>
+    <div class="stat-item anim-d3 anim-pop anim-visible"><div class="stat-num">100%</div><div class="stat-label">Passion Driven</div></div>
+    <div class="stat-item anim-d4 anim-pop anim-visible"><div class="stat-num">∞</div><div class="stat-label">Creative Ideas</div></div>
+  </div>
+  <div class="creator-skills">
+    <div class="section-label">My Toolkit</div>
+    <div class="section-title anim-fade-up anim-visible">Skills &amp; Software</div>
+    <div class="skills-grid">
+      <div class="skill-item anim-d1 anim-fade-up anim-visible"><div class="skill-header"><span class="skill-name">Adobe Illustrator</span><span class="skill-pct">95%</span></div><div class="skill-bar"><div class="skill-fill" style="width: 95%; background: linear-gradient(90deg, rgb(91, 184, 245), rgb(232, 64, 122));" data-width="95%"></div></div></div>
+      <div class="skill-item anim-d2 anim-fade-up anim-visible"><div class="skill-header"><span class="skill-name">Adobe Photoshop</span><span class="skill-pct">90%</span></div><div class="skill-bar"><div class="skill-fill" style="width: 90%; background: linear-gradient(90deg, rgb(91, 184, 245), rgb(232, 64, 122));" data-width="90%"></div></div></div>
+      <div class="skill-item anim-d3 anim-fade-up anim-visible"><div class="skill-header"><span class="skill-name">Brand Identity</span><span class="skill-pct">90%</span></div><div class="skill-bar"><div class="skill-fill" style="width: 90%; background: linear-gradient(90deg, rgb(91, 184, 245), rgb(232, 64, 122));" data-width="90%"></div></div></div>
+      <div class="skill-item anim-d4 anim-fade-up anim-visible"><div class="skill-header"><span class="skill-name">Adobe InDesign</span><span class="skill-pct">85%</span></div><div class="skill-bar"><div class="skill-fill" style="width: 85%; background: linear-gradient(90deg, rgb(91, 184, 245), rgb(232, 64, 122));" data-width="85%"></div></div></div>
+      <div class="skill-item anim-d5 anim-fade-up anim-visible"><div class="skill-header"><span class="skill-name">Packaging Design</span><span class="skill-pct">85%</span></div><div class="skill-bar"><div class="skill-fill" style="width: 85%; background: linear-gradient(90deg, rgb(91, 184, 245), rgb(232, 64, 122));" data-width="85%"></div></div></div>
+      <div class="skill-item anim-d6 anim-fade-up anim-visible"><div class="skill-header"><span class="skill-name">Typography</span><span class="skill-pct">80%</span></div><div class="skill-bar"><div class="skill-fill" style="width: 80%; background: linear-gradient(90deg, rgb(91, 184, 245), rgb(232, 64, 122));" data-width="80%"></div></div></div>
+      <div class="skill-item anim-d6 anim-fade-up anim-visible"><div class="skill-header"><span class="skill-name">Illustration</span><span class="skill-pct">75%</span></div><div class="skill-bar"><div class="skill-fill" style="width: 75%; background: linear-gradient(90deg, rgb(91, 184, 245), rgb(232, 64, 122));" data-width="75%"></div></div></div>
+      
+    </div>
+  </div>
+  <div class="callout-card">
+    <h2>Let's Work Together ✦</h2>
+    <p>I'm open to full-time roles and would love to bring my skills to a team that values creativity and intention.</p>
+    <button class="callout-btn" onclick="SP('contact')" style="touch-action: manipulation; -webkit-tap-highlight-color: transparent;">Get In Touch →</button>
+  </div>
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-col"><div class="footer-logo" style="font-family: Pacifico, cursive; font-size: 1.25rem; letter-spacing: 0px;">Madi Designs</div><p class="footer-tagline">Graphic designer crafting bold, intentional work — from brand identities to packaging and beyond.</p></div>
+      <div class="footer-col"><h4>Navigate</h4><a href="#" onclick="SP('home');return false">Home</a><a href="#" onclick="SP('work');return false">Work</a><a href="#" onclick="SP('about');return false">The Creator</a><a href="#" onclick="SP('contact');return false">Contact</a></div>
+      <div class="footer-col"><h4>Say Hello</h4><p>📧 madihouge1124@gmail.com</p><p>📱 (507) 210-4455</p><p>📸 @madi_houge</p><p>📍 Minnesota → Arizona ☀️</p><p style="margin-top:8px;font-size:.75rem;color:#5bb8f5;font-weight:700">Open to Full-Time Roles</p></div>
+    </div>
+    <div class="footer-bottom">© 2025 Madi Houge · All Rights Reserved · Graphic Designer</div>
+  </footer>
+</div>
+<div id="page-contact" class="page">
+  <div class="contact-hero">
+    <div class="work-main-label" style="color:rgba(255,255,255,.7)">Let's Connect</div>
+    <h1>Contact ✦</h1>
+    <p>Ready to work together? Drop me a message — I'd love to hear about your project!</p>
+  </div>
+  <div class="contact-main">
+    <div class="contact-form-card">
+      <h2>Send a Message</h2>
+      <div class="form-group"><label>YOUR NAME</label><input type="text" placeholder="What's your name?"></div>
+      <div class="form-group"><label>EMAIL ADDRESS</label><input type="email" placeholder="your@email.com"></div>
+      <div class="form-group"><label>SUBJECT</label><input type="text" placeholder="What's this about?"></div>
+      <div class="form-group"><label>MESSAGE</label><textarea placeholder="Tell me about your project..."></textarea></div>
+      <button class="form-submit" style="touch-action: manipulation; -webkit-tap-highlight-color: transparent;">Send It! ✦</button>
+    </div>
+    <div>
+      <div class="contact-info-panel">
+        <h3>Find Me Here</h3>
+        <div class="contact-item"><span class="contact-icon">📧</span><span>madihouge1124@gmail.com</span></div>
+        <div class="contact-item"><span class="contact-icon">📱</span><span>(507) 210-4455</span></div>
+        <div class="contact-item"><span class="contact-icon">📍</span><span>Minnesota → Arizona ☀️</span></div>
+        <div class="contact-item"><span class="contact-icon">💼</span><span>Open to Full-Time Roles</span></div>
+      </div>
+      <div class="contact-social-panel">
+        <h3>Follow Along</h3>
+        <div class="social-handle">@madi_houge</div>
+        <p style="color:rgba(255,255,255,.8);font-size:.8rem;margin-top:6px">Instagram</p>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-col"><div class="footer-logo" style="font-family: Pacifico, cursive; font-size: 1.25rem; letter-spacing: 0px;">Madi Designs</div><p class="footer-tagline">Graphic designer crafting bold, intentional work — from brand identities to packaging and beyond.</p></div>
+      <div class="footer-col"><h4>Navigate</h4><a href="#" onclick="SP('home');return false">Home</a><a href="#" onclick="SP('work');return false">Work</a><a href="#" onclick="SP('about');return false">The Creator</a><a href="#" onclick="SP('contact');return false">Contact</a></div>
+      <div class="footer-col"><h4>Say Hello</h4><p>📧 madihouge1124@gmail.com</p><p>📱 (507) 210-4455</p><p>📸 @madi_houge</p><p>📍 Minnesota → Arizona ☀️</p><p style="margin-top:8px;font-size:.75rem;color:#5bb8f5;font-weight:700">Open to Full-Time Roles</p></div>
+    </div>
+    <div class="footer-bottom">© 2025 Madi Houge · All Rights Reserved · Graphic Designer</div>
+  </footer>
+</div><script>
+var _P={
+  lovemads:{title:'Love Mads',cat:'Brand Identity',catColor:'#e8407a',
+    desc:'Love Mads is a vibrant stationery and lifestyle brand built around handwritten warmth and bold personality. The identity features playful typography, a bright pink and red palette, and cohesive collateral including stationery, posters, and social media assets.',
+    imgs:['https://dkemhji6i1k0x.cloudfront.net/000_clients/3701845/page/stationary-fianl-c5de63.jpg','https://dkemhji6i1k0x.cloudfront.net/000_clients/3701845/page/poster-final-91d7ec.jpg','https://dkemhji6i1k0x.cloudfront.net/000_clients/3701845/page/instagrammm-45bca5.png'],
+    logos:['https://dkemhji6i1k0x.cloudfront.net/000_clients/3701845/page/primary-logo-01-2c28f4.png','https://dkemhji6i1k0x.cloudfront.net/000_clients/3701845/page/primary-logo-02-b0aae0.png','https://dkemhji6i1k0x.cloudfront.net/000_clients/3701845/page/primary-logo-03-9ac52a.png']},
+  carol:{title:'The Carol Project',cat:'Packaging Design',catColor:'#5bb8f5',
+    desc:'The Carol Project is a holiday-themed packaging and branding collection featuring festive wrapping paper patterns, greeting cards, and coordinated print materials. Designs blend classic holiday motifs with a modern, editorial aesthetic.',
+    imgs:['https://dkemhji6i1k0x.cloudfront.net/000_clients/3701845/page/white-and-red-wrapping-paper-5f5ff0.jpg','https://dkemhji6i1k0x.cloudfront.net/000_clients/3701845/page/red-and-white-41a8f3.jpg','https://dkemhji6i1k0x.cloudfront.net/000_clients/3701845/page/white-and-green-wrapping-paper-7ff34c.jpg','https://dkemhji6i1k0x.cloudfront.net/000_clients/3701845/page/holiodya-card-e7869a.jpg','https://dkemhji6i1k0x.cloudfront.net/000_clients/3701845/page/portfolio-final-cd0f53.jpg'],
+    logos:['https://dkemhji6i1k0x.cloudfront.net/000_clients/3701845/page/ogos-01-3a96ee.png','https://dkemhji6i1k0x.cloudfront.net/000_clients/3701845/page/ogos-02-5b130c.png','https://dkemhji6i1k0x.cloudfront.net/000_clients/3701845/page/ogos-03-c05d95.png']},
+  lilac:{title:'Lilac Beauty',cat:'Brand Identity',catColor:'#c084fc',
+    desc:'Lilac Beauty is a full brand identity and retail experience for a boutique beauty store. The project spans storefront signage, product packaging, cosmetic bottle design, and a polished portfolio presentation, all unified through a soft purple and gold palette.',
+    imgs:['https://dkemhji6i1k0x.cloudfront.net/000_clients/3701845/page/store-final-dba979.jpg','https://dkemhji6i1k0x.cloudfront.net/000_clients/3701845/page/lotion-mockup-cd447a.jpg','https://dkemhji6i1k0x.cloudfront.net/000_clients/3701845/page/cosmetic-bottles-v02-788780.jpg','https://dkemhji6i1k0x.cloudfront.net/000_clients/3701845/page/poster-a86273.png'],
+    logos:['https://dkemhji6i1k0x.cloudfront.net/000_clients/3701845/page/logo-website-01-d7a82a.png','https://dkemhji6i1k0x.cloudfront.net/000_clients/3701845/page/logo-website-02-b14cce.png','https://dkemhji6i1k0x.cloudfront.net/000_clients/3701845/page/logo-website-03-7068cf.png']},
+  cowgirls:{title:'Cowgirls & Angels',cat:'Packaging Design',catColor:'#f59e0b',
+    desc:'Cowgirls & Angels is a western-inspired brand featuring rugged yet feminine packaging, promotional posters, and business collateral. The design system mixes bold typography with earthy tones to capture a spirited, ranch-country aesthetic.',
+    imgs:['https://dkemhji6i1k0x.cloudfront.net/000_clients/3701845/page/box-packaging-e91d1a.png','https://dkemhji6i1k0x.cloudfront.net/000_clients/3701845/page/poster-2ae434.png','https://dkemhji6i1k0x.cloudfront.net/000_clients/3701845/page/business-cards-mockupllll-4be596.jpg'],
+    logos:['https://dkemhji6i1k0x.cloudfront.net/000_clients/3701845/page/cowgirls-and-angels-primary-logo-78b747.jpg','https://dkemhji6i1k0x.cloudfront.net/000_clients/3701845/page/cowgirls-and-angels-secondary-logo-165eac.jpg','https://dkemhji6i1k0x.cloudfront.net/000_clients/3701845/page/cowgirls-and-angels-logomark-082f3f.jpg']},
+  emotions:{title:'Emotions',cat:'Illustration',catColor:'#a78bfa',
+    desc:'Emotions is a conceptual poster exploring the spectrum of human feeling through evocative imagery and expressive collage techniques. The poster balances vulnerability and strength in a striking visual composition.',
+    imgs:['https://dkemhji6i1k0x.cloudfront.net/000_clients/3701845/page/emotional-poster-mockup-82122f.jpg'],
+    logos:[]},
+  inmyhead:{title:'In My Head',cat:'Illustration',catColor:'#6366f1',
+    desc:'"In My Head — Things Go Dark" is a powerful poster exploring the inner world through striking collage-style illustration and street poster aesthetics. Texture, layering, and high-contrast imagery communicate themes of mental depth and emotional complexity.',
+    imgs:['https://dkemhji6i1k0x.cloudfront.net/000_clients/3701845/page/in-my-headddddd-9b5516.png'],
+    logos:[]}
+};
+
+function SP(page){
+  document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active');});
+  var pg=document.getElementById(page==='about'?'page-about':'page-'+page);
+  if(pg)pg.classList.add('active');
+  ['home','work','about','contact'].forEach(function(t){
+    var nl=document.getElementById('nl-'+t);var ft=document.getElementById('ft-'+t);
+    if(nl)nl.classList.remove('active');if(ft)ft.classList.remove('active');
+  });
+  var nl=document.getElementById('nl-'+page);var ft=document.getElementById('ft-'+page);
+  if(nl)nl.classList.add('active');if(ft)ft.classList.add('active');
+  var navLinks=document.getElementById('nav-links');
+  if(navLinks)navLinks.style.display=(page==='home')?'none':'flex';
+  window.scrollTo(0,0);updateBridge();
+}
+
+function OP(key){
+  var p=_P[key];if(!p)return;
+  document.getElementById('m-cat').textContent=p.cat;
+  document.getElementById('m-cat').style.background=p.catColor;
+  document.getElementById('m-title').textContent=p.title;
+  document.getElementById('m-desc').textContent=p.desc;
+  var imgs=document.getElementById('m-imgs');
+  imgs.innerHTML='';
+  imgs.className='modal-imgs'+(p.imgs.length===1?' single-img':'');
+  p.imgs.forEach(function(src){var img=document.createElement('img');img.src=src;img.alt=p.title;imgs.appendChild(img);});
+  var ls=document.getElementById('m-logos-section');
+  var lg=document.getElementById('m-logos');
+  lg.innerHTML='';
+  if(p.logos&&p.logos.length>0){
+    ls.style.display='block';
+    p.logos.forEach(function(src){
+      var pill=document.createElement('div');pill.className='logo-pill';
+      var img=document.createElement('img');img.src=src;img.alt=p.title+' logo';
+      pill.appendChild(img);lg.appendChild(pill);
+    });
+  }else{ls.style.display='none';}
+  document.getElementById('overlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+
+function CP(){
+  document.getElementById('overlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+
+document.getElementById('overlay').addEventListener('click',function(e){if(e.target===this)CP();});
+
+function updateBridge(){
+  setTimeout(function(){
+    var tabs=document.getElementById('folder-tabs');
+    var bridge=document.getElementById('tab-bridge');
+    if(tabs&&bridge){bridge.style.width=(tabs.offsetWidth+2)+'px';bridge.style.marginLeft='auto';}
+  },50);
+}
+
+SP('home');updateBridge();
+window.addEventListener('resize',updateBridge);
+</script>
+
+</body></html>
